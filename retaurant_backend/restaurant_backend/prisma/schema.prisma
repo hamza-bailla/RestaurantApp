@@ -5,12 +5,18 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  //url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CLIENT
+  ADMIN
+  EMPLOYEE
 }
 
 model User {
@@ -18,7 +24,11 @@ model User {
   email     String   @unique
   password  String
   name      String?
-  orders    Order[] //un to many
+  phone     String?
+  address   String?
+  role      Role     @default(CLIENT) // Par défaut, tout nouvel inscrit est un client
+  createdAt DateTime @default(now())
+  orders    Order[]
 }
 
 model Product {

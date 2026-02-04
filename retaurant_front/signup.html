@@ -117,12 +117,15 @@
             </div>
             
             <form id="signupForm">
-              <input type="text" placeholder="Nom Complet" required />
-              <input type="email" placeholder="Adresse Email" required />
-              <input type="tel" placeholder="Téléphone" required />
-              <input type="password" id="pass1" placeholder="Mot de passe" required />
-              <input type="password" id="pass2" placeholder="Confirmer le mot de passe" required />
-              
+              <input type="text" id="name" placeholder="Nom Complet" required />
+              <input type="email" id="email" placeholder="Adresse Email" required />
+              <input type="tel" id="phone" placeholder="Téléphone" required />
+              <input type="text" id="adresse" placeholder="Addresse" required />
+              <input type="password" id="password" placeholder="Mot de passe" required />
+              <input type="password" id="confirm_password" placeholder="Confirmer le mot de passe" required />
+  
+              <div id="result" style="margin-bottom: 15px; text-align: center; font-weight: bold;"></div>
+
               <button type="submit" class="btn_auth">Créer mon compte</button>
             </form>
 
@@ -139,20 +142,7 @@
   <script src="js/bootstrap.js"></script>
   <script src="js/custom.js"></script>
 
-  <script>
-    document.getElementById('signupForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const p1 = document.getElementById('pass1').value;
-      const p2 = document.getElementById('pass2').value;
-
-      if(p1 !== p2) {
-        alert("Les mots de passe ne sont pas identiques !");
-      } else {
-        alert("Inscription réussie !");
-        window.location.href = "login.html";
-      }
-    });
-  </script>
+  <script type="module" src="src/Model/signup.js"></script>
 </body>
 
 </html>
