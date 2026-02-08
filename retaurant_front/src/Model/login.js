@@ -42,15 +42,24 @@ const handleLogin = async (e) => {
 
         // 5. Traitement de la réponse
         if (response.ok) {
+            console.log("Données reçues du serveur :", data); // <--- AJOUTE CECI
+
             displayMessage("Connexion réussie ! Redirection...", "green");
 
-            // Stockage des infos (ajuste selon ce que ton backend renvoie)
+            // On stocke l'utilisateur
             localStorage.setItem('currentUser', JSON.stringify(data.user || { email: mailValue }));
-            if (data.access_token) {
-                localStorage.setItem('token', data.access_token);
+
+            // On cherche le token (soit access_token, soit token)
+            const token = data.access_token || data.token; 
+            
+            if (token) {
+                localStorage.setItem('access_token', token);
+                console.log("Token enregistré avec succès !");
+            } else {
+                console.error("ALERTE : Le serveur n'a pas envoyé de token !");
             }
 
-            // Redirection après un court délai
+            // Redirection
             setTimeout(() => {
                 window.location.href = "index.html";
             }, 1000);

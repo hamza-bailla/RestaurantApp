@@ -25,7 +25,7 @@ export class AuthService {
     };
   }
 
-async register(data: any) {
+  async register(data: any) {
   // Optionnel : Hachage du mot de passe ici plus tard
   try{
     return this.prisma.user.create({
@@ -50,11 +50,22 @@ async register(data: any) {
     throw new InternalServerErrorException("Erreur de connexion à la base de données");
   }
   
-
+  
 }
 
 
 
 
-}
 
+
+async getProfileByEmail(email: string) {
+    return this.prisma.user.findUnique({
+      where: { 
+        email: email 
+      },
+      
+    });
+    
+  }
+
+}

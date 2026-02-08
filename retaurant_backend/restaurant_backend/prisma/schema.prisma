@@ -32,19 +32,41 @@ model User {
 }
 
 model Product {
-  id          Int      @id @default(autoincrement())
+  id          Int         @id @default(autoincrement())
   name        String
   description String
   price       Float
-  category    String   // Burger, Pizza, Pasta, Fries
+  category    String      // Burger, Pizza, Pasta, Fries
   image       String?
+  
+  // AJOUTE CETTE LIGNE :
+  orderItems  OrderItem[] 
 }
 
 model Order {
-  id        Int      @id @default(autoincrement())
-  createdAt DateTime @default(now())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  id        Int         @id @default(autoincrement())
+  createdAt DateTime    @default(now())
+  status    String      @default("PENDING")
   total     Float
-  status    String   @default("PENDING") // PENDING, COMPLETED, CANCELLED
+
+  // Relation avec l'utilisateur
+  userId    Int
+  user      User        @relation(fields: [userId], references: [id])
+
+  // Relation avec les produits via une table de détails
+  items     OrderItem[] 
+}
+
+model OrderItem {
+  id        Int     @id @default(autoincrement())
+  quantity  Int     @default(1)
+  price     Float   // On stocke le prix au moment de l'achat (si le prix du produit change plus tard)
+
+  // Lien vers la commande
+  orderId   Int
+  order     Order   @relation(fields: [orderId], references: [id])
+
+  // Lien vers le produit
+  productId Int
+  product   Product @relation(fields: [productId], references: [id])
 }

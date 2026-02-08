@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Feane - Profil</title>
+
+    <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+    <link href="css/font-awesome.min.css" rel="stylesheet" />
+    <link href="css/style.css" rel="stylesheet" />
+    <link href="css/responsive.css" rel="stylesheet" />
+
+  <style>
+    .cart_section { padding: 90px 0; }
+    .cart_container { background: #ffffff; border-radius: 15px; padding: 30px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #eeeeee; }
+    .cart-item:last-child { border-bottom: none; }
+    .item-info h5 { margin: 0; font-weight: bold; }
+    .btn-remove { color: #ff0000; cursor: pointer; font-size: 18px; }
+    .total-price { font-size: 24px; font-weight: bold; color: #222831; text-align: right; margin-top: 20px; }
+    .btn-checkout { background-color: #ffbe33; color: white; border-radius: 45px; padding: 10px 30px; margin-top: 20px; float: right; border: none; }
+    .btn-checkout:hover { background-color: #e69c00; color: white; }
+    .empty-msg { text-align: center; padding: 50px; }
+  </style>
+</head>
+
+<body class="sub_page">
+    <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>Feane</span>
+          </a>
+          </nav>
+      </div>
+    </header>
+  </div>
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    </div>
+
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2>Mon <span>Profil</span></h2>
+      </div>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="form_container" style="background: #222831; padding: 30px; border-radius: 15px; color: white;">
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Nom complet :</label>
+              <p id="user-name" style="font-size: 1.2rem;">Yasser Alaoui</p>
+            </div>
+            
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Email :</label>
+              <p id="user-email">yasser@gmail.com</p>
+            </div>
+
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Téléphone :</label>
+              <p id="user-phone">0790000000</p>
+            </div>
+
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Rôle :</label>
+              <span class="status-badge" id="user-role" style="background-color: #ffbe33; color: #000;">CLIENT</span>
+            </div>
+
+            <div class="profile-detail mb-3">
+              <label style="color: #ffbe33; font-weight: bold;">Adresse :</label>
+              <p id="user-address">Casablanca, Maroc</p>
+            </div>
+
+            <div class="btn-box">
+              <a href="edit-profile.html" class="order_online">Modifier mes infos</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="img-box">
+             <img src="images/about-img.png" alt="" style="width: 100%; max-width: 400px;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p>&copy; 2026 Tous droits réservés par Feane Restaurant</p>
+    </div>
+  </footer>
+  <script type="module" src="src/Model/profile.js"></script>
+</body>
+</html>

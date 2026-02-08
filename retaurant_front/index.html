@@ -2,6 +2,19 @@
 <html>
 
 <head>
+  <script>
+    const user = localStorage.getItem('currentUser');
+    const token = localStorage.getItem('access_token');
+
+    console.log("DEBUG SECURITY - User:", user);
+    console.log("DEBUG SECURITY - Token:", token);
+
+    if (!user || !token) {
+        // Au lieu de rediriger tout de suite, attends de voir la console
+        console.error("REDURECTION BLOQUÉE : Données manquantes");
+        // window.location.href = "login.html"; 
+    }
+</script>
   <!-- Basic -->
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
@@ -29,6 +42,7 @@
   <link href="css/style.css" rel="stylesheet" />
   <!-- responsive style -->
   <link href="css/responsive.css" rel="stylesheet" />
+  
 
 </head>
 
@@ -1339,6 +1353,7 @@
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCh39n5U-4IoWpsVGUHWdqB6puEkhRLdmI&callback=myMap">
   </script>
   <!-- End Google Map -->
+   
 
 </body>
 

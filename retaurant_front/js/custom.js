@@ -1,5 +1,6 @@
-// to get current year
-// to get current year
+
+
+
 function getYear() {
     var currentDate = new Date();
     var currentYear = currentDate.getFullYear();
@@ -79,8 +80,10 @@ $(".client_owl-carousel").owlCarousel({
 document.addEventListener('DOMContentLoaded', function() {
     const globalBadge = document.querySelector('.cart_badge');
 
-    // 1. Fonction pour mettre à jour le badge au chargement
     function updateBadgeOnLoad() {
+        const globalBadge = document.querySelector('.cart_badge'); // On le cherche ici
+        if (!globalBadge) return; // Si le badge n'existe pas sur cette page, on s'arrête
+
         let cart = JSON.parse(localStorage.getItem('feane_cart')) || [];
         let total = cart.reduce((sum, item) => sum + item.quantity, 0);
         globalBadge.innerText = total;
@@ -111,13 +114,20 @@ document.addEventListener('DOMContentLoaded', function() {
         btnAddToCart?.addEventListener('click', function(e) {
             e.preventDefault();
 
+            const productId = product.getAttribute('data-id');
+            if (!productId) {
+                        console.error("Erreur : Impossible de trouver l'ID du produit sur l'élément HTML.");
+                        return;
+                }
             // Récupération des infos du produit
             const productName = product.querySelector('h5').innerText;
             const productPrice = parseFloat(product.querySelector('h6').innerText.replace('$', '').trim());
             const selectedQty = parseInt(qtyValue.innerText);
+            
 
             // Structure du produit
             const newProduct = {
+                id: productId,
                 name: productName,
                 price: productPrice,
                 quantity: selectedQty

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <title>Feane - Mes Commandes</title>
+
+  <link rel="stylesheet" type="text/css" href="css/bootstrap.css" />
+  <link href="css/font-awesome.min.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <link href="css/responsive.css" rel="stylesheet" />
+
+  <script>
+    // Sécurité : Redirection si l'utilisateur n'est pas connecté
+    const user = JSON.parse(localStorage.getItem('currentUser'));
+    if (!user) {
+      window.location.href = 'login.html';
+    }
+  </script>
+</head>
+
+<body class="sub_page">
+
+  <div class="hero_area">
+    <div class="bg-box">
+      <img src="images/hero-bg.jpg" alt="">
+    </div>
+    <header class="header_section">
+      <div class="container">
+        <nav class="navbar navbar-expand-lg custom_nav-container ">
+          <a class="navbar-brand" href="index.html">
+            <span>Feane</span>
+          </a>
+          </nav>
+      </div>
+    </header>
+  </div>
+
+  <section class="book_section layout_padding">
+    <div class="container">
+      <div class="heading_container">
+        <h2 class="mb-4">Historique de mes commandes</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="table-responsive shadow-sm p-3 mb-5 bg-white rounded">
+            <table class="table table-hover">
+              <thead class="thead-dark">
+                <tr>
+                  <th>N° Commande</th>
+                  <th>Date</th>
+                  <th>Détails</th>
+                  <th>Total</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="orders-tbody">
+                <tr id="loading-row">
+                  <td colspan="5" class="text-center">Chargement de vos commandes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer_section">
+    <div class="container">
+      <p> &copy; <span id="displayYear"></span> All Rights Reserved By Feane Restaurant</p>
+    </div>
+  </footer>
+
+  <script src="js/jquery-3.4.1.min.js"></script>
+  <script src="js/bootstrap.js"></script>
+  <script type="module" src="src/Model/my-orders.js"></script>
+  
+
+</body>
+
+</html>

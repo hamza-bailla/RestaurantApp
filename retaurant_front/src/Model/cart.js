@@ -1,5 +1,6 @@
 /**
- * Fonction pour charger et afficher le contenu du panier
+ * FONCTION : loadCart
+ * Affiche le contenu du panier stocké dans le localStorage
  */
 function loadCart() {
     // Récupération des données depuis le localStorage
@@ -61,13 +62,12 @@ function loadCart() {
 }
 
 /**
- * Fonction pour supprimer un article spécifique
- * @param {number} index - L'index de l'élément dans le tableau
+ * FONCTION : removeItem
+ * Supprime un article spécifique du panier
  */
 function removeItem(index) {
     let cart = JSON.parse(localStorage.getItem('feane_cart')) || [];
     
-    // Optionnel : ajout d'une confirmation
     if (confirm("Retirer cet article ?")) {
         cart.splice(index, 1);
         localStorage.setItem('feane_cart', JSON.stringify(cart));
@@ -76,7 +76,8 @@ function removeItem(index) {
 }
 
 /**
- * Fonction pour vider tout le panier
+ * FONCTION : clearCart
+ * Vide tout le panier
  */
 function clearCart() {
     if (confirm("Voulez-vous vraiment vider tout votre panier ?")) {
@@ -85,48 +86,81 @@ function clearCart() {
     }
 }
 
-// --- RENDRE LES FONCTIONS GLOBALES ---
-// Important pour que les 'onclick' du HTML fonctionnent avec un fichier JS externe
-window.removeItem = removeItem;
-window.clearCart = clearCart;
-window.loadCart = loadCart;
-
-// Lancement automatique au chargement du DOM
-document.addEventListener('DOMContentLoaded', loadCart);
-
-
-
-
-// Dans le <script> de cart.html
-document.querySelector('.btn-checkout').addEventListener('click', async () => {
+/**
+ * LOGIQUE DE COMMANDE (CHECKOUT)
+ * Envoie le panier au backend NestJS/Prisma
+ */
+async function handleCheckout() {
+    // 1. Récupérer l'utilisateur connecté et le panier
+    const storedUser = JSON.parse(localStorage.getItem('currentUser'));
     const cart = JSON.parse(localStorage.getItem('feane_cart')) || [];
     
+    // 2. Vérifications de sécurité
+    if (!storedUser || !storedUser.id) {
+        alert("Veuillez vous connecter pour passer commande.");
+        window.location.href = "login.html";
+        return;
+    }
+
     if (cart.length === 0) {
         alert("Votre panier est vide !");
         return;
     }
 
-    // On prépare l'objet pour le backend
+    // 3. Préparer les données au format attendu par ton DTO/Prisma
+    
     const orderData = {
-        userId: 1, // Pour l'instant on simule l'utilisateur ID 1
-        items: cart,
-        totalPrice: cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+        userId: storedUser.id,
+        total: parseFloat(document.getElementById('grand-total').innerText),
+        items: cart.map(item => {
+            if (!item.id) {
+                console.error("Produit sans ID détecté :", item);
+            }
+            return {
+                productId: Number(item.id), // On force en nombre
+                quantity: item.quantity,
+                price: item.price
+            };
+        })
     };
 
     try {
         const response = await fetch('http://localhost:3000/orders', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(orderData)
         });
 
         if (response.ok) {
-            alert("Commande enregistrée avec succès !");
-            localStorage.removeItem('feane_cart'); // On vide le panier après l'achat
-            window.location.href = 'index.html'; // Retour à l'accueil
+            alert(" Commande enregistrée avec succès !");
+            localStorage.removeItem('feane_cart'); // On vide le panier après le succès
+            window.location.href = 'my-orders.html'; // Redirection vers le suivi client
+        } else {
+            const error = await response.json();
+            alert(" Erreur : " + (error.message || "Impossible de valider la commande."));
         }
-    } catch (error) {
-        console.error("Erreur lors de l'envoi:", error);
-        alert("Impossible de contacter le serveur.");
+    } catch (err) {
+        console.error("Erreur réseau :", err);
+        alert("Impossible de contacter le serveur NestJS.");
+    }
+}
+
+// --- INITIALISATION ---
+
+// Rendre les fonctions accessibles au HTML (onclick)
+window.removeItem = removeItem;
+window.clearCart = clearCart;
+window.loadCart = loadCart;
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Charger l'affichage du panier
+    loadCart();
+
+    // Attacher l'événement au bouton "Commander maintenant"
+    const checkoutBtn = document.querySelector('.btn-checkout');
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', handleCheckout);
     }
 });

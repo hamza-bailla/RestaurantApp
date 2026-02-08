@@ -18,4 +18,10 @@ export class AuthController {
 async register(@Body() createUserDto: any) {
   return this.authService.register(createUserDto);
 }
+
+  @Post('profile')
+async profile(@Body('email') email: string) { 
+  return this.authService.getProfileByEmail(email);
+}
+
 }

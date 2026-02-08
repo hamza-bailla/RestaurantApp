@@ -1026,3 +1026,16 @@ a:focus {
   line-height: 1;
   border: 2px solid #ffffff; /* Pour bien le détacher du fond */
 }
+
+/* le style pour odrers*/
+.status-badge {
+    padding: 5px 12px;
+    border-radius: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-pending { background-color: #ffeaa7; color: #d35400; }   /* Orange/Jaune pour En attente */
+.status-cooking { background-color: #81ecec; color: #0097e6; }   /* Bleu pour En cuisine */
+.status-delivered { background-color: #55efc4; color: #009432; } /* Vert pour Livré */
