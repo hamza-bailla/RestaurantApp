@@ -1,10 +1,10 @@
-# 🍴 RestaurantApp - Fullstack Application
+# RestaurantApp - Fullstack Application
 
 Une solution complète de gestion de restaurant avec une architecture découplée (Backend API & Frontend dynamique).
 
 
 
-## 🏗️ Architecture du Projet
+## Architecture du Projet
 
 Le projet est organisé en **Monorepo** pour faciliter le développement et le déploiement :
 
@@ -18,7 +18,7 @@ Le projet est organisé en **Monorepo** pour faciliter le développement et le d
 
 ---
 
-## 🚀 Fonctionnalités Clés
+## Fonctionnalités Clés
 
 - **Système d'Authentification** : Inscription et connexion avec gestion des rôles (Admin, Client).
 - **Profil Utilisateur Dynamique** : Récupération des données en temps réel via le backend et persistance locale via `localStorage`.
@@ -28,7 +28,7 @@ Le projet est organisé en **Monorepo** pour faciliter le développement et le d
 
 ---
 
-## 🛠️ Installation et Démarrage
+## Installation et Démarrage
 
 ### 1. Prérequis
 - Node.js (v18+)
